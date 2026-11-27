@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Gamer OS</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Segoe UI,Arial,sans-serif;
+ color:white;
+ background:linear-gradient(135deg,#07152f,#07558b,#10152e);
+ min-height:100vh;
+}
+header{
+ padding:20px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#07101fd9;
+ border-bottom:1px solid #ffffff20;
+}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#32aaff}
+main{max-width:1050px;margin:45px auto;padding:20px}
+h1{font-size:36px;margin-bottom:8px}
+.subtitle{color:#a9bdd2}
+.panel{
+ background:#101e35eF;
+ border:1px solid #ffffff20;
+ border-radius:16px;
+ padding:25px;
+ margin-top:25px;
+ box-shadow:0 15px 45px #0005;
+}
+.status{
+ display:flex;align-items:center;gap:10px;
+ color:#ffcf69;font-size:14px
+}
+.dot{
+ width:10px;height:10px;border-radius:50%;
+ background:#ffbf43;
+}
+.specs{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;margin-top:22px
+}
+.spec{
+ background:#ffffff0c;
+ border:1px solid #ffffff15;
+ padding:17px;border-radius:12px
+}
+.spec strong{display:block;font-size:19px;margin-top:8px}
+.spec small{color:#91a8c0}
+button{
+ border:0;border-radius:9px;padding:13px 20px;
+ background:#087ee5;color:white;
+ font-weight:bold;cursor:pointer
+}
+button:hover{background:#2499ff}
+.connect{
+ width:100%;margin-top:22px;font-size:16px
+}
+input{
+ width:100%;padding:14px;
+ border-radius:8px;border:1px solid #ffffff30;
+ background:#09172b;color:white;margin:12px 0
+}
+input:focus{outline:2px solid #168eff}
+.games{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:14px;margin-top:20px
+}
+.game{
+ background:#ffffff0b;border-radius:12px;
+ padding:20px;border:1px solid #ffffff15
+}
+.game div{font-size:30px}
+.game p{color:#9eb4cb;font-size:13px}
+footer{text-align:center;color:#7891aa;padding:30px}
+@media(max-width:650px){
+ .specs{grid-template-columns:repeat(2,1fr)}
+ .games{grid-template-columns:1fr}
+ h1{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">☁ CLOUD <span>GAMER</span></div>
+ <div>🟢 Painel Gamer</div>
+</header>
+
+<main>
+ <h1>Seu PC Gamer na Nuvem</h1>
+ <p class="subtitle">Seu computador remoto, acessível pelo navegador.</p>
+
+ <section class="panel">
+  <div class="status">
+   <div class="dot" id="dot"></div>
+   <span id="status">Servidor não conectado</span>
+  </div>
+
+  <h2>💻 Meu computador</h2>
+  <div class="specs">
+   <div class="spec">🎮<strong>RTX 3060</strong><small>GPU desejada</small></div>
+   <div class="spec">🧠<strong>16 GB</strong><small>Memória RAM</small></div>
+   <div class="spec">💾<strong>1 TB</strong><small>Armazenamento</small></div>
+   <div class="spec">🪟<strong>Windows 11</strong><small>Sistema operacional</small></div>
+  </div>
+
+  <h3>🔗 Endereço de conexão remota</h3>
+  <p class="subtitle">Cole aqui o endereço de acesso fornecido pelo seu serviço de PC na nuvem.</p>
+
+  <input id="connection" type="url"
+   placeholder="https://endereco-do-seu-pc.com">
+
+  <button class="connect" onclick="connectPC()">
+   🚀 CONECTAR AO MEU PC
+  </button>
+
+  <p id="message" class="subtitle">
+   Configure o endereço do seu servidor para começar.
+  </p>
+ </section>
+
+ <section class="panel">
+  <h2>🎮 Biblioteca de jogos</h2>
+  <div class="games">
+   <div class="game">
+    <div>🚗</div>
+    <h3>GTA V</h3>
+    <p>Jogo para PC. Requer instalação no servidor e licença.</p>
+   </div>
+   <div class="game">
+    <div>🔫</div>
+    <h3>Fortnite</h3>
+    <p>Jogo para PC. Requer instalação no servidor.</p>
+   </div>
+   <div class="game">
+    <div>⚔️</div>
+    <h3>Minecraft</h3>
+    <p>Jogo para PC. Requer instalação no servidor.</p>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ Cloud Gamer OS • Interface de PC na Nuvem
+</footer>
+
+<script>
+function connectPC(){
+ const input=document.getElementById('connection');
+ const status=document.getElementById('status');
+ const message=document.getElementById('message');
+ const dot=document.getElementById('dot');
+
+ let url=input.value.trim();
+
+ if(!url){
+  message.textContent='Insira o endereço de conexão do servidor.';
+  return;
+ }
+
+ try{
+  const parsed=new URL(url);
+
+  if(parsed.protocol!=='https:' && parsed.protocol!=='http:'){
+   throw new Error();
+  }
+
+  if(parsed.protocol==='http:' &&
+     location.protocol==='https:'){
+   throw new Error();
+  }
+
+  status.textContent='Abrindo conexão remota...';
+  message.textContent='A conexão será aberta em outra aba.';
+  dot.style.background='#ffcf69';
+
+  window.open(parsed.href,'_blank','noopener,noreferrer');
+
+ }catch(e){
+  message.textContent='Endereço inválido. Verifique o link HTTPS.';
+  status.textContent='Aguardando endereço válido';
+  dot.style.background='#ff5252';
+ }
+}
+</script>
+
+</body>
+</html>
